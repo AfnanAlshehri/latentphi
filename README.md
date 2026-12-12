@@ -1,21 +1,12 @@
-# LatentPhi V0.4 Beta
-واجهة عامة مبسطة، مستقلة، لا بيانات داخلية أو مالية.
-- افتح index.html في متصفح حديث بعد فك الضغط.
-- research.html: مختبر الخدمة السابق، مع مصادر عامة وتجارب اصطناعية.
-- statistics.html: مختبر V0.3 السابق للإحصاء والتفسير.
-- LINKEDIN_AR.txt: مسودة منشور للنشر بعد المراجعة.
-- النشر: ارفع ملفات HTML الثلاثة إلى استضافة ثابتة من حساب شخصي، مع index.html صفحة البداية. تحقق من الروابط قبل نشرها.
-- كل مثال له تسع وظائف مفترضة، لكل منها مهمة واحدة للتبسيط. شروط البدء والاعتماديات افتراضية وليست معايير رسمية.
-- لا يوجد نموذج تنبؤ مدرب جديد في الواجهة العامة؛ النتائج قواعد منطقية فقط.
-- اختبار الواجهة باستخدام Playwright وChromium وset_content؛ اجتازت الحالات الأربع والتفاعلات والتحقق من الأعداد وعرض الجوال. وجود ملفات الروابط مؤكد، ولكن التنقل والنشر الخارجي لم يختبرا بسبب قيود البيئة.
+# LatentPhi V0.5 — Statistical Decision Reliability Lab
 
-- تحديث الهوية البصرية Coastal Fog: F3F3F3 / DFDCD5 / BFC2BD / 849090 / 506770 / 023743. تم الاحتفاظ بألوان التحذير والخطأ لتمييز الحالات، ولم تتغير المنهجية أو منطق الحساب.
+Independent, AI-assisted research prototype; synthetic data only. Not validated for real decisions or causal claims.
 
-- تم اختبار عرض الصفحات الثلاث منفردة؛ تعذر اختبار التنقل عبر HTTP المحلي بسبب قيود المتصفح.
+- [Prediction and uncertainty lab](index.html): restored original BASIRAH V0.2 model, coefficients, synthetic metrics and posterior draws under the LatentPhi name; includes a new threshold robustness demonstration.
+- [Interpretability lab](statistics.html): previous research experiments retained.
+- [Methodology and market review](market.html): scope, limitations, public competitor evidence and validation roadmap.
+- [Previous service-readiness interface](service-archive.html) and [service reference research](research.html): retained as an archive.
 
+Open index.html in a modern browser. The interface uses local licensed FF Shamel Sans when available, otherwise a fallback Arabic font. No font binaries are included. No employer or personal datasets are used by the prototype.
 
-## Studio theme
-Light interface inspired by the supplied Keyword Palette screenshot; the live page had no readable text in the retrieval tool. Six Coastal Fog colors remain, with accessible status accents. Existing computational logic unchanged. Open index.html or host the three HTML files together.
-
-## تحديث التصميم
-لوحة الألوان الستة حسب الطلب، وهوامش 3% وترويسة 92px للشاشات الكبيرة. الخط FF Shamel Sans المحلي عند توفره، مع بديل Noto Sans Arabic UI. لا يتضمن المشروع ملفات خط؛ للحصول على تطابق الخط على جميع الأجهزة يجب توفير ترخيص ويب من المصمم.
+The threshold robustness test is conditional on the synthetic model, approximate posterior and assumed input noise. Changing predictors is not evidence of an intervention's causal effect. The market review is preliminary and does not establish commercial exclusivity, trademark clearance or patent novelty.
