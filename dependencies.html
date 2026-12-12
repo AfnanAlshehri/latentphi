@@ -18,7 +18,7 @@ function assess(edges,nodes){
  if(rows.some(e=>e.error))return {rows,error:"صحح العلاقات غير الصالحة قبل التحليل."};
  const q=nodes.filter(n=>indeg[n.id]===0).map(n=>n.id);let count=0;while(q.length){const u=q.shift();count++;for(const v of adj[u])if(--indeg[v]===0)q.push(v)}if(count!==nodes.length)return {rows,error:"توجد دورة في الشبكة؛ لا يصح تحليل هذا الجدول قبل تصحيحها."};
  const due=rows.filter(e=>e.due!==null&&e.due<=0),known=due.filter(e=>e.state!=="unknown"),late=known.filter(e=>e.overdue),roots=late.filter(e=>e.kind==="mandatory");
- const potentialRoots=rows.filter(e=>e.kind==="mandatory"&&e.state==="unknown"&&(e.due===null||e.due<=0));
+ const potentialRoots=rows.filter(e=>e.kind==="mandatory"&&((e.state==="unknown"&&(e.due===null||e.due<0))||(e.state==="unmet"&&e.due===null)));
  function reach(starts,allowUnknown){const visited=new Set(starts.map(e=>e.to)),todo=[...visited];while(todo.length){const u=todo.shift();for(const e of rows)if(e.from===u&&e.kind==="mandatory"&&(e.state==="unmet"||(allowUnknown&&e.state==="unknown"))&&!visited.has(e.to)){visited.add(e.to);todo.push(e.to)}}return [...visited]}
  const observed=reach(roots,false),possible=reach([...roots,...potentialRoots],true);
  return {rows,due:due.length,known:known.length,late:late.length,dueNow:known.filter(e=>e.dueNow).length,rate:known.length?late.length/known.length*100:null,missingDate:rows.filter(e=>e.due===null).length,unknownDue:due.length-known.length,mandatoryLate:roots.length,observed,possible,critical:observed.filter(id=>nodes.find(n=>n.id===id).critical).length};
