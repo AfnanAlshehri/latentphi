@@ -1,0 +1,235 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LatentPhi | Service Reference Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#2C2924;color:#F1EBE9;font:16px/1.7 Tahoma,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:24px}h1,h2,h3{color:#F1EBE9}h1{font-size:32px}h2{font-size:22px}section{border:1px solid #407776;background:#407776;border-radius:14px;padding:20px;margin:20px 0}small,.muted{color:#F1EBE9}a{color:#F1EBE9}button,select{font:inherit;color:#F1EBE9;background:#407776;border:1px solid #8B949F;border-radius:7px;padding:6px 10px}button{cursor:pointer}button:hover{background:#407776}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.kpi{background:#2C2924;border-radius:10px;padding:14px}.kpi b{display:block;font-size:27px;color:#F1EBE9}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:700px;text-align:right}th,td{border-bottom:1px solid #407776;padding:10px;vertical-align:top}th{background:#407776;color:#F1EBE9}td{font-size:14px}.controls{display:flex;gap:8px;flex-wrap:wrap}.bar{height:12px;border-radius:8px;background:#407776;overflow:hidden}.bar i{display:block;height:100%;background:#B3B8AF}.good{color:#9bd9b2}.warn{color:#f0c77c}.bad{color:#f5a59a}footer{color:#F1EBE9;font-size:13px}select{max-width:100%}
+/* Coastal Fog theme */
+
+/* Minimal light studio, inspired by supplied Keyword Palette screenshot. */
+:root{--studio-bg:#F1EBE9;--studio-ink:#2C2924;--studio-muted:#407776;--studio-border:#C9C6C0}
+body{background:var(--studio-bg);color:var(--studio-ink);font-family:"Noto Sans Arabic UI","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;font-size:14px}
+main{max-width:1360px;padding:0 36px 36px;margin:auto}
+.studio-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;border-bottom:1px solid #C9C6C0;color:#2C2924;flex-wrap:wrap}
+.studio-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#2C2924;direction:ltr;line-height:1.06}.studio-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #8B949F;border-radius:50%;font:31px Georgia,serif}.studio-word{font:600 23px/1.05 "Segoe UI",Arial,sans-serif;letter-spacing:-1.25px}.studio-brand small{display:block;color:#407776;letter-spacing:0;font:10px/1.4 "Segoe UI",Arial,sans-serif;margin-top:4px}.studio-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.studio-links a{color:#407776;text-decoration:none;font-size:12px;padding:6px 10px;border-radius:5px}.studio-links a[aria-current],.studio-links a:hover{background:#F1EBE9;color:#2C2924}.studio-version{font:11px Arial,sans-serif;direction:ltr;color:#407776;white-space:nowrap}.studio-swatches{display:flex;align-items:center;justify-content:center;gap:5px;direction:ltr;flex-shrink:0;padding:14px}.studio-swatches i{display:block;width:24px;height:62px;border-radius:3px;transform:rotate(9deg);background:var(--sw)}.studio-swatches i:nth-child(2){transform:translateY(7px) rotate(9deg)}.studio-swatches i:nth-child(3){transform:translateY(14px) rotate(9deg)}
+button,select,input{font-family:inherit}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #407776;outline-offset:3px}button:hover{filter:brightness(.98)}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:0 15px 24px}.studio-nav{gap:10px;min-height:66px;padding:10px 0}.studio-links{order:3;width:100%;gap:2px}.studio-links a{padding:5px 7px}.studio-mark{width:32px;height:32px;font-size:25px}.studio-word{font-size:21px}.studio-swatches{display:none}}
+
+body{background:#F1EBE9;color:#2C2924}header{padding:26px 0 8px}h1,h2,h3{color:#2C2924}h1{font-size:clamp(25px,3vw,38px);font-weight:600;letter-spacing:-.5px;margin:7px 0}h2{font-size:19px}section{background:#fff;border:1px solid #C9C6C0;border-radius:7px;padding:18px;margin:14px 0}small,.muted,footer{color:#407776}a{color:#2C2924}button,select{background:white;color:#2C2924;border:1px solid #B3B8AF;border-radius:5px;font-size:13px}button:hover{background:#F1EBE9}.cards{gap:0;border-radius:6px;overflow:hidden;border:1px solid #C9C6C0}.kpi{border-radius:0;background:#F1EBE9;border-inline-end:1px solid #F1EBE9}.kpi:nth-child(2){background:#B3B8AF}.kpi:nth-child(3){background:#8B949F}.kpi b,.kpi small{color:#2C2924}.bar{background:#F1EBE9;height:6px}.bar i{background:#2C2924}th,td{border-color:#E0E2DF}th{background:#F1EBE9;color:#407776;font-size:12px}td{font-size:13px}.good{color:#17654e}.warn{color:#805314}.bad{color:#a73931}footer{margin-top:25px;border-top:1px solid #C9C6C0;padding-top:15px}@media(max-width:760px){section{padding:12px}.cards{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.kpi b{font-size:21px}}
+
+/* Reference proportions + requested palette; local licensed Shamel fonts when installed. */
+@font-face{font-family:LatentShamel;src:local('FF Shamel Family Sans Book'),local('FF Shamel Sans Book'),local('Shamel Family Sans Book'),local('FF Shamel Family Sans One Book'),local('FF Shamel Sans Regular'),local('Shamel Sans Regular'),local('Shamel Sans'),local('FF Shamel');font-weight:400;font-display:swap}
+@font-face{font-family:LatentShamel;src:local('FF Shamel Family Sans Medium'),local('Shamel Family Sans Medium'),local('FF Shamel Family Sans One Medium'),local('FF Shamel Sans Medium'),local('Shamel Sans Medium');font-weight:500 600;font-display:swap}
+@font-face{font-family:LatentShamel;src:local('FF Shamel Family Sans Bold'),local('Shamel Family Sans Bold'),local('FF Shamel Family Sans One Bold'),local('FF Shamel Sans Bold'),local('Shamel Sans Bold');font-weight:650 900;font-display:swap}
+:root{--palette-1:#0D0904;--palette-2:#B3B8AF;--palette-3:#F1EBE9;--palette-4:#8B949F;--palette-5:#2C2924;--palette-6:#407776;--studio-bg:var(--palette-3);--studio-ink:var(--palette-5);--studio-muted:#555A59;--studio-border:#C9C6C0;--bg:var(--palette-3);--ink:var(--palette-5);--text:var(--palette-5);--muted:#555A59;--line:#C9C6C0;--gold:var(--palette-6);--green:var(--palette-6);--font:LatentShamel,'FF Shamel Family Sans','FF Shamel Sans','Shamel Sans','FF Shamel','Noto Sans Arabic UI','Noto Sans Arabic',Tahoma,Arial,sans-serif}
+body{font-family:var(--font);font-size:16px;line-height:1.65;background:var(--palette-3);color:var(--palette-5)}
+main{width:100%;max-width:none;padding:0 3vw 48px;margin:0 auto}
+.studio-nav{min-height:92px;border-bottom:0;gap:22px}.studio-brand{color:var(--palette-1);gap:12px}.studio-mark{width:46px;height:46px;font:36px/1 Georgia,serif}.studio-word{font:600 29px/1.15 var(--font);letter-spacing:-.8px}.studio-brand small{font:400 11px/1.5 var(--font)}.studio-links a{font-family:var(--font);font-size:14px;padding:7px 15px;border-radius:20px;border:1px solid transparent}.studio-links a[aria-current]{background:#fff;border-color:var(--studio-border)}.studio-version{font:400 11px/1.5 var(--font)}
+header{padding:40px 0 28px}header h1{font-family:var(--font);font-size:clamp(30px,3.8vw,58px);line-height:1.35;font-weight:600;letter-spacing:0;margin:8px 0 15px}header p{font-size:17px;line-height:1.8;max-width:1000px}header small{font-size:12px;letter-spacing:.2px}.hero-copy{max-width:1100px}.studio-swatches i{width:29px;height:65px}
+h1,h2,h3{font-family:var(--font);letter-spacing:0}h2{font-size:23px;margin-top:32px}h3{font-size:18px}.section-lead,.intro .muted{font-size:15px}.examples button{min-height:112px;padding:18px 22px;text-align:right}.examples b{font-size:20px}.examples small{font-size:13px}.examples button.active{background:var(--palette-2);box-shadow:inset 0 -3px var(--palette-6)}.examples button:nth-child(1){--case-color:var(--palette-2)}.examples button:nth-child(2){--case-color:var(--palette-4)}.examples button:nth-child(3){--case-color:var(--palette-6)}.examples button:nth-child(4){--case-color:var(--palette-5)}
+.metric{min-height:130px;padding:20px;background:var(--palette-2)}.metric:nth-child(2){background:var(--palette-4)}.metric:nth-child(1) small,.metric:nth-child(2) small{color:var(--palette-1)}.metric:nth-child(3){background:var(--palette-6);color:white}.metric:nth-child(3) small{color:white}.metric:nth-child(4){background:var(--palette-5);color:white}.metric strong{font:600 36px/1.5 var(--font)}.metric small{font-size:14px}.metric #readiness{font-size:22px!important}.metric .bar{background:#F1EBE9}.metric .bar i{background:var(--palette-6)}
+.panel,section,details{border-radius:8px;box-shadow:none;padding:22px}.layout{gap:16px;margin-top:18px}.task{grid-template-columns:minmax(0,1fr) 145px;padding:13px 0}.task b{font-size:15px}.task small,.note,.finding,.flow div,td{font-size:14px}button,select,input,textarea{font-family:var(--font)}.actions button,.btn,button,select{font-size:14px}.actions button,.btn{padding:9px 16px}.actions button.primary,button.primary{background:var(--palette-6);color:#fff;border-color:var(--palette-6)}input[type=checkbox],input[type=range]{accent-color:var(--palette-6)}.kpi b{font-family:var(--font)}.intro h2{font-size:30px}.intro h3{font-size:19px}.finding.good{background:#E3EBE8;color:#2C2924}.studio-links a:focus-visible,button:focus-visible{outline:2px solid var(--palette-6);outline-offset:3px}
+@media(max-width:1000px){header h1{font-size:clamp(28px,4.2vw,43px)}}
+@media(max-width:760px){main{padding:0 16px 24px}.studio-nav{min-height:68px;gap:10px}.studio-brand small{font-size:10px}.studio-mark{width:34px;height:34px;font-size:26px}.studio-word{font-size:24px}.studio-links a{padding:5px 9px;font-size:12px}.studio-version{font-size:9px}.studio-swatches{display:none}header{padding:24px 0 16px}header h1{font-size:29px;line-height:1.55}header p{font-size:14px}h2{font-size:20px}.section-lead{font-size:13px}.examples button{min-height:95px;padding:14px}.examples b{font-size:16px}.examples small{font-size:12px}.metric{min-height:108px;padding:12px}.metric strong{font-size:27px}.metric small{font-size:12px}.metric #readiness{font-size:17px!important}.panel,section,details{padding:14px}.task{grid-template-columns:minmax(0,1fr) 110px}.task b{font-size:13px}.task small,.note,.finding,.flow div{font-size:12px}.actions button,.btn,button,select{font-size:12px}.intro h2{font-size:24px}.outcome input{min-width:0}}
+</style><main><nav class="studio-nav" aria-label="التنقل"><a class="studio-brand" href="index.html"><span class="studio-mark">φ</span><span><span class="studio-word">LatentPhi</span><small>Service &amp; Decision Intelligence</small></span></a><div class="studio-links"><a href="index.html">تجربة الخدمات</a><a href="research.html" aria-current="page">مختبر الخدمات</a><a href="statistics.html">مختبر الإحصاء</a></div><span class="studio-version">RESEARCH PROTOTYPE / 0.4</span></nav>
+<header><small>RESEARCH PROTOTYPE • 0.4-ALPHA • PUBLIC SOURCES + SYNTHETIC EXPERIMENTS</small><h1>LatentPhi | مختبر مرجعية الخدمات φ</h1><p>تنظيم تفويج حجاج الخارج المستهدفين بقطار المشاعر المقدسة حتى واجهة تسليم الأفواج للمحطة. ليس نظامًا رسميًا أو أداة لاتخاذ قرار تشغيلي.</p></header>
+<section><h2>01 | مصادر الخدمة</h2><p>دليل وزارة الحج والعمرة 1447هـ (ص50–53)، وتقارير تشغيل القطار العامة. لا تتوفر سجلات أداء مفصلة للأفواج أو حالات المهام في المصادر المستخدمة.</p><div class="cards"><div class="kpi"><small>حركات ركوب منشورة</small><b>+1.9 مليون</b></div><div class="kpi"><small>رحلات منشورة</small><b>1,800</b></div><div class="kpi"><small>محطات</small><b>9</b></div></div><p><a href="https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Guide-to-Instructions-and-Procedures-Regulating-Performance-of-Service-Companies-Season-1447-AH">الدليل الرسمي</a> · <a href="https://www.pep.gov.sa/ar/news/978">نتائج تشغيل القطار</a></p></section>
+<section><h2>02 | اختبار المهام وواجهات التسليم</h2><p class="muted">اختر حالة كل متطلب: مستوفى، غير مؤكد، غير مستوفى. تصنيف الحرجة والاعتماديات افتراض بحثي. لا يساوي اكتمال البوابة نجاح الخدمة.</p><div class="controls"><button onclick="preset(0)">حالة أ: نقص تشخيصي</button><button onclick="preset(1)">حالة ب: نقص حرج</button><button onclick="preset(2)">حالة ج: واجهة غير مؤكدة</button><button onclick="preset(3)">الكل مستوفى</button></div><div class="cards" style="margin-top:14px"><div class="kpi"><small>استيفاء المهام المؤكد</small><b id="completion"></b><div class="bar"><i id="bar"></i></div></div><div class="kpi"><small>قبول الواجهات</small><b id="handoff"></b></div><div class="kpi"><small>بوابة الشروط المفترضة</small><b id="gate"></b></div></div><div class="scroll"><table><thead><tr><th>المهمة</th><th>الجهة</th><th>الجهات المرتبطة</th><th>أساس المهمة / دليل تحقق مقترح</th><th>الحالة</th></tr></thead><tbody id="tasks"></tbody></table></div><h3>واجهات التسليم والقبول (مقترحة)</h3><div class="scroll"><table><thead><tr><th>الرمز</th><th>المخرج</th><th>حالة القبول</th></tr></thead><tbody id="edges"></tbody></table></div><p id="reason"></p><p class="muted">المعالم: استيفاء البيانات (T01–T03)، التنظيم (T04–T07)، التكامل (T08 وواجهات التسليم)، الاختبار التشخيصي (T09). المعالم مشتقة ولا تدخل مرة ثانية في النسبة. ليست المهام المساندة معفاة من الالتزام الرسمي.</p></section>
+<section><h2>03 | مقارنة النماذج على بيانات اصطناعية</h2><p>3 تجارب × (8000 تدريب + 4000 اختبار مستقل). نفس خوارزمية الانحدار اللوجستي لكل نموذج. التوليد معلوم ومفترض؛ النتائج ليست نتائج موسم الحج.</p><select id="scenario" onchange="metrics()"><option value="null->null">الإنجاز وحده يفسر الإخفاق</option><option value="structural->structural">المهام والاعتماديات والضغط تؤثر</option><option value="structural->shift">تغير آلية الإخفاق والضغط</option></select><div class="scroll"><table><thead><tr><th>النموذج</th><th>المدخلات</th><th>AUC ↑</th><th>Brier ↓</th><th>Log loss ↓</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="ci"></p></section>
+<section><h2>04 | حدود الاستنتاج</h2><p>النتيجة الاصطناعية لا تثبت أهمية الاعتماديات في الحج ولا تعطي احتمال إخفاق حقيقي. لا يوجد هنا قياس كامن مقدّر أو إثبات علاقة سببية. نحتاج سجلًا مؤرخًا للمهام والأدلة وقبول المخرجات ونتائج الأفواج، مع فصل التدريب عن الاختبار حسب الموسم والجهة وتجنب تسرب المعلومات المستقبلية.</p></section><footer>LatentPhi • Research only • جميع الأرقام التجريبية اصطناعية. لا مؤشرات مالية أو بيانات جهة عمل.</footer></main><script>
+const REF={"tasks": [{"id": "T01", "task": "تعيين ضابط اتصال للتفويج", "owner": "شركة تقديم الخدمة", "interfaces": "وزارة الحج والعمرة", "proposed_evidence": "قرار تعيين وبيانات التواصل", "source": "دليل 1447 ص50–51", "basis": "متطلب منشور", "gate_class": "مساند", "published_due": "غير محدد هنا"}, {"id": "T02", "task": "تحديد وتحديث رغبات الحجاج", "owner": "شركة تقديم الخدمة", "interfaces": "وحدة التفويج بالوزارة؛ مكاتب شؤون الحجاج", "proposed_evidence": "سجل رغبات محدث", "source": "دليل 1447 ص51", "basis": "متطلب منشور", "gate_class": "مساند", "published_due": "غير محدد هنا"}, {"id": "T03", "task": "توزيع الحجاج إلى أفواج وفق الآلية", "owner": "شركة تقديم الخدمة", "interfaces": "وحدة التفويج", "proposed_evidence": "قوائم أفواج مستوفية", "source": "دليل 1447 ص51", "basis": "متطلب منشور", "gate_class": "حرج مفترض", "published_due": "نهاية شعبان (للتوزيع المتفق عليه)"}, {"id": "T04", "task": "تزويد الوزارة بالبرنامج التوعوي ومتابعة تنفيذه", "owner": "شركة تقديم الخدمة", "interfaces": "الوزارة؛ مكاتب شؤون الحجاج؛ المرشدون", "proposed_evidence": "نسخة البرنامج وسجل التقدم", "source": "دليل 1447 ص51", "basis": "متطلب منشور", "gate_class": "مساند", "published_due": "15 شوال لتزويد الوزارة بالنسخة"}, {"id": "T05", "task": "تأهيل قادة الأفواج والمساعدين", "owner": "شركة تقديم الخدمة", "interfaces": "مكاتب شؤون الحجاج؛ الوزارة", "proposed_evidence": "سجل تأهيل قابل للتحقق", "source": "دليل 1447 ص51–53", "basis": "متطلب منشور", "gate_class": "حرج مفترض", "published_due": "غير محدد هنا"}, {"id": "T06", "task": "التحقق من تسلم الجدولة وقابليتها للتنفيذ", "owner": "شركة تقديم الخدمة", "interfaces": "وحدة التفويج بالوزارة", "proposed_evidence": "جدول محدد الإصدار وإقرار استلام", "source": "دليل 1447 ص50–51", "basis": "إجراء تحقق مشتق من وجوب الالتزام بالجدول", "gate_class": "حرج مفترض", "published_due": "غير محدد هنا"}, {"id": "T07", "task": "تعيين وتمكين مشرفي المجموعة والمخيم", "owner": "شركة تقديم الخدمة", "interfaces": "الجهات المعنية بالتنسيق الميداني", "proposed_evidence": "سجل تكليف وتمكين", "source": "دليل 1447 ص53", "basis": "متطلب منشور", "gate_class": "حرج مفترض", "published_due": "غير محدد هنا"}, {"id": "T08", "task": "التحقق من مواءمة ترتيبات تسليم الأفواج للمحطة", "owner": "شركة تقديم الخدمة (التحقق فقط)", "interfaces": "الوزارة؛ سار؛ الجهات الأمنية المختصة", "proposed_evidence": "محضر مواءمة أو دليل قبول الواجهة", "source": "دليل 1447 ص50–53؛ أخبار التشغيل", "basis": "إجراء بحثي مشتق، وليس تكليفًا رسميًا", "gate_class": "حرج مفترض", "published_due": "غير محدد هنا"}, {"id": "T09", "task": "اختبار تكامل إجراءات التفويج", "owner": "الجهات المشاركة وفق الاختصاص", "interfaces": "شركة الخدمة؛ الجهات التنظيمية والتشغيلية", "proposed_evidence": "نتيجة اختبار فرضي", "source": "خبر تجربة النقل 1447", "basis": "إجراء بحثي؛ لا يثبت وجوبه على كل شركة", "gate_class": "تشخيصي", "published_due": "غير محدد هنا"}], "edges": [{"id": "H01", "from": "T02", "to": "T03", "name": "بيانات الرغبات اللازمة للتوزيع"}, {"id": "H02", "from": "T03", "to": "T06", "name": "قائمة الأفواج اللازمة للتحقق من الجدولة"}, {"id": "H03", "from": "T06", "to": "T08", "name": "نسخة الجدول المقبولة"}, {"id": "H04", "from": "T05", "to": "T08", "name": "إثبات تأهيل القيادات اللازمة للتنفيذ"}, {"id": "H05", "from": "T07", "to": "T08", "name": "بيانات المشرفين وتأكيد قنوات التنسيق"}]}, RESULTS=[
+  {
+    "scenario": "null->null",
+    "model": "A",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.2565,
+    "auc": 0.7159574007873304,
+    "brier": 0.16534621011000725,
+    "logloss": 0.5062990478885079,
+    "A_minus_E_brier": -0.00012799027062524603,
+    "ci_low": -0.0003758000701916218,
+    "ci_high": 0.00010413133461322569
+  },
+  {
+    "scenario": "null->null",
+    "model": "B",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.2565,
+    "auc": 0.7173004243403847,
+    "brier": 0.16535113454025718,
+    "logloss": 0.5062958754011451,
+    "A_minus_E_brier": -0.00012799027062524603,
+    "ci_low": -0.0003758000701916218,
+    "ci_high": 0.00010413133461322569
+  },
+  {
+    "scenario": "null->null",
+    "model": "C",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.2565,
+    "auc": 0.717135741730475,
+    "brier": 0.1653563387568111,
+    "logloss": 0.5063362221297033,
+    "A_minus_E_brier": -0.00012799027062524603,
+    "ci_low": -0.0003758000701916218,
+    "ci_high": 0.00010413133461322569
+  },
+  {
+    "scenario": "null->null",
+    "model": "D",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.2565,
+    "auc": 0.7163721387830333,
+    "brier": 0.16539946143492806,
+    "logloss": 0.5064315366319785,
+    "A_minus_E_brier": -0.00012799027062524603,
+    "ci_low": -0.0003758000701916218,
+    "ci_high": 0.00010413133461322569
+  },
+  {
+    "scenario": "null->null",
+    "model": "E",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.2565,
+    "auc": 0.7161548560559285,
+    "brier": 0.16547420038063249,
+    "logloss": 0.5065885504538109,
+    "A_minus_E_brier": -0.00012799027062524603,
+    "ci_low": -0.0003758000701916218,
+    "ci_high": 0.00010413133461322569
+  },
+  {
+    "scenario": "structural->structural",
+    "model": "A",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.295,
+    "auc": 0.7257561004928477,
+    "brier": 0.17732534119133556,
+    "logloss": 0.533289530468845,
+    "A_minus_E_brier": 0.016427880625310635,
+    "ci_low": 0.012224256152703759,
+    "ci_high": 0.020550407021785302
+  },
+  {
+    "scenario": "structural->structural",
+    "model": "B",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.295,
+    "auc": 0.7321710842649357,
+    "brier": 0.17615561054755316,
+    "logloss": 0.530042960770912,
+    "A_minus_E_brier": 0.016427880625310635,
+    "ci_low": 0.012224256152703759,
+    "ci_high": 0.020550407021785302
+  },
+  {
+    "scenario": "structural->structural",
+    "model": "C",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.295,
+    "auc": 0.7466256461113113,
+    "brier": 0.17189921019482005,
+    "logloss": 0.5200992528881405,
+    "A_minus_E_brier": 0.016427880625310635,
+    "ci_low": 0.012224256152703759,
+    "ci_high": 0.020550407021785302
+  },
+  {
+    "scenario": "structural->structural",
+    "model": "D",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.295,
+    "auc": 0.7530344692871739,
+    "brier": 0.1700176727231839,
+    "logloss": 0.5154634929499445,
+    "A_minus_E_brier": 0.016427880625310635,
+    "ci_low": 0.012224256152703759,
+    "ci_high": 0.020550407021785302
+  },
+  {
+    "scenario": "structural->structural",
+    "model": "E",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.295,
+    "auc": 0.7841629102055535,
+    "brier": 0.1608974605660249,
+    "logloss": 0.49104409204173455,
+    "A_minus_E_brier": 0.016427880625310635,
+    "ci_low": 0.012224256152703759,
+    "ci_high": 0.020550407021785302
+  },
+  {
+    "scenario": "structural->shift",
+    "model": "A",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.4185,
+    "auc": 0.5930822266806789,
+    "brier": 0.260420518098905,
+    "logloss": 0.734412934653762,
+    "A_minus_E_brier": 0.06314580645494319,
+    "ci_low": 0.05706825401971327,
+    "ci_high": 0.06912302217356554
+  },
+  {
+    "scenario": "structural->shift",
+    "model": "B",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.4185,
+    "auc": 0.5934136574651927,
+    "brier": 0.26172849453750907,
+    "logloss": 0.7389877345234748,
+    "A_minus_E_brier": 0.06314580645494319,
+    "ci_low": 0.05706825401971327,
+    "ci_high": 0.06912302217356554
+  },
+  {
+    "scenario": "structural->shift",
+    "model": "C",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.4185,
+    "auc": 0.5947374544266619,
+    "brier": 0.26522658836654256,
+    "logloss": 0.7538887093136809,
+    "A_minus_E_brier": 0.06314580645494319,
+    "ci_low": 0.05706825401971327,
+    "ci_high": 0.06912302217356554
+  },
+  {
+    "scenario": "structural->shift",
+    "model": "D",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.4185,
+    "auc": 0.5962819912248533,
+    "brier": 0.2654254424624369,
+    "logloss": 0.7564145409940451,
+    "A_minus_E_brier": 0.06314580645494319,
+    "ci_low": 0.05706825401971327,
+    "ci_high": 0.06912302217356554
+  },
+  {
+    "scenario": "structural->shift",
+    "model": "E",
+    "n_train": 8000,
+    "n_test": 4000,
+    "event_rate": 0.4185,
+    "auc": 0.7629928315412187,
+    "brier": 0.1972747116439618,
+    "logloss": 0.5785941325534449,
+    "A_minus_E_brier": 0.06314580645494319,
+    "ci_low": 0.05706825401971327,
+    "ci_high": 0.06912302217356554
+  }
+];const critical=REF.tasks.map((t,i)=>t.gate_class==='حرج مفترض'?i:-1).filter(i=>i>=0);let ts=[],hs=[];const labels=['غير مستوفى','غير مؤكد','مستوفى'];const sel=(v,call)=>`<select onchange="${call}">${labels.map((s,i)=>`<option value="${i}" ${i===v?'selected':''}>${s}</option>`).join('')}</select>`;function preset(n){ts=Array(9).fill(2);hs=Array(5).fill(2);if(n===0)ts[8]=0;if(n===1){ts[5]=0;hs[2]=0}if(n===2)hs[1]=1;render()}
+function update(t,i,v){(t==='t'?ts:hs)[i]=+v;render()}
+function render(){const count=ts.filter(x=>x===2).length;document.getElementById('completion').textContent=(count/9*100).toFixed(1)+'%';document.getElementById('bar').style.width=count/9*100+'%';document.getElementById('handoff').textContent=hs.filter(x=>x===2).length+'/5';let checks=[...critical.map(i=>ts[i]),...hs], g=checks.includes(0)?0:checks.includes(1)?1:2;document.getElementById('gate').textContent=labels[g];document.getElementById('gate').className=['bad','warn','good'][g];document.getElementById('tasks').innerHTML=REF.tasks.map((t,i)=>`<tr><td><b>${t.id}</b> ${t.task}<br><small>${t.gate_class}</small></td><td>${t.owner}</td><td>${t.interfaces}</td><td>${t.basis} — ${t.source}<br>${t.proposed_evidence}<br><small>${t.published_due}</small></td><td>${sel(ts[i],`update('t',${i},this.value)`)}</td></tr>`).join('');document.getElementById('edges').innerHTML=REF.edges.map((e,i)=>`<tr><td>${e.id} • <span dir="ltr">${e.from} → ${e.to}</span></td><td>${e.name}</td><td>${sel(hs[i],`update('h',${i},this.value)`)}</td></tr>`).join('');const issues=[...critical.filter(i=>ts[i]!==2).map(i=>REF.tasks[i].id),...REF.edges.filter((e,i)=>hs[i]!==2).map(e=>e.id)];document.getElementById('reason').textContent=issues.length?'شروط غير مثبتة أو غير مستوفاة: '+issues.join('، '):'الشروط المحددة في البوابة مستوفاة؛ لا يثبت ذلك نجاح الخدمة.';}
+function metrics(){const sc=document.getElementById('scenario').value;const rows=RESULTS.filter(r=>r.scenario===sc);const names=['الإنجاز','+ فجوة المهام الحرجة','+ فجوة قبول الواجهات','+ حالة الاختبار','+ ضغط التشغيل'];document.getElementById('metrics').innerHTML=rows.map((r,i)=>`<tr><td>${r.model}</td><td>${names[i]}</td><td>${r.auc.toFixed(4)}</td><td>${r.brier.toFixed(4)}</td><td>${r.logloss.toFixed(4)}</td></tr>`).join('');let r=rows[0];document.getElementById('ci').textContent='فرق Brier (A − E): '+r.A_minus_E_brier.toFixed(4)+'؛ مجال bootstrap 95% ['+r.ci_low.toFixed(4)+'، '+r.ci_high.toFixed(4)+']؛ الموجب لصالح E.'}preset(0);metrics();</script></html>
