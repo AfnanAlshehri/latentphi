@@ -1,0 +1,59 @@
+name: DSLIB source inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dslib-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve public research release metadata and inspect spreadsheets
+        env:
+          SOURCE_REPO: MarioVanhoucke/DSLIB-Dynamic-Scheduling-Empirical-Project-Library
+        run: |
+          python -m pip install --quiet openpyxl
+          python - <<'PY'
+          import os, json, urllib.request, zipfile, io, collections, hashlib
+          import openpyxl
+          api = 'https://api.github.com/repos/' + os.environ['SOURCE_REPO'] + '/releases/latest'
+          def fetch(url, max_bytes):
+              req = urllib.request.Request(url, headers={'User-Agent':'LatentPhi-research-inventory'})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  data = response.read(max_bytes+1)
+              if len(data)>max_bytes: raise ValueError('File exceeds audit size limit')
+              return data
+          release=json.loads(fetch(api, 2_000_000))
+          print('RELEASE', release['tag_name'], release.get('published_at'))
+          assets=release.get('assets',[])
+          print('ASSETS', [(a['name'],a['size']) for a in assets])
+          sheets=collections.Counter()
+          files=0
+          sample=[]
+          def inspect(data):
+              global files
+              w=openpyxl.load_workbook(io.BytesIO(data),read_only=True,data_only=True)
+              files+=1
+              sheets.update(w.sheetnames)
+              if len(sample)<3: sample.append([(s.title,s.max_row,s.max_column) for s in w])
+              w.close()
+          for a in assets:
+              name=a['name'].lower()
+              if not name.endswith(('.zip','.xlsx')): continue
+              if a['size']>150_000_000: print('SKIPPED_SIZE',a['name']); continue
+              data=fetch(a['browser_download_url'],150_000_000)
+              print('SHA256',a['name'],hashlib.sha256(data).hexdigest())
+              if name.endswith('.xlsx'): inspect(data); continue
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  entries=[f for f in z.infolist() if f.filename.lower().endswith('.xlsx') and not f.filename.rsplit('/',1)[-1].startswith('~$')]
+                  print('XLSX_IN_ARCHIVE', len(entries))
+                  for f in entries:
+                      if f.file_size>25_000_000: continue
+                      try: inspect(z.read(f))
+                      except Exception as e: print('WORKBOOK_READ_ERROR',type(e).__name__)
+          print('INVENTORY',json.dumps({'workbooks_read':files,'sheet_counts':dict(sheets),'sample_sheet_shapes':sample},ensure_ascii=False))
+          if not files: raise RuntimeError('No Excel workbooks were read; no training performed.')
+          PY
