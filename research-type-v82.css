@@ -1,0 +1,42 @@
+/* Keep the research layouts and formula styles independent of the workspace. */
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("assets/fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+
+:root {
+  --font: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+}
+
+body, button, input, select, textarea, output, .metric strong {
+  font-family: var(--font);
+}
+
+body {
+  font-weight: 400;
+  font-synthesis-weight: none;
+}
+
+h1, h2, h3, h4, header h1, button, button.primary, .btn, th {
+  font-weight: 500;
+}
+
+td, th, .num, input[type="number"] {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.kpi b, .metric b, .metric strong, .ring strong, .prob, .big, output, .field output, .gate output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Keep narrow tables inside their cards. Wide data tables keep their own scroll area. */
+@media screen and (max-width: 760px) {
+  .grid > .panel, .panel .grid > div {
+    min-width: 0;
+  }
+
+  .panel.section > table {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
