@@ -178,6 +178,15 @@ function testMilestones(){
   assert.throws(()=>p.optimizeOptions(chain,[option('M',0)],0,0,8));
   const entry={id:'M',budget:0,name:'تسليم',type:'milestone',baseline_finish:'2026-06-30',predecessors:'B1',earned_pct:0,remaining_duration:0};
   const imported=p.computePlan(p.meta,[...p.activities,entry],p.curve);
+  const complete=p.activities.map(t=>({...t,earned_pct:100}));
+  const pendingAcceptance=p.computePlan(p.meta,[...complete,entry],p.curve);
+  assert.equal(pendingAcceptance.onlyMilestones,true);
+  assert.equal(pendingAcceptance.output.ev,100);
+  const ready=p.calculateCPM(pendingAcceptance.schedule.map(t=>({...t,duration:t.remaining})));
+  assert.equal(ready.duration,0);assert.equal(ready.activities.length,1);
+  assert.equal(ready.activities[0].id,'M');
+  assert.throws(()=>p.computePlan(p.meta,complete,p.curve));
+  assert.throws(()=>p.computePlan(p.meta,[...complete,{...entry,earned_pct:100}],p.curve));
   assert.equal(imported.schedule.at(-1).milestone,true);
   assert.equal(imported.schedule.at(-1).day,imported.deadlineDay);
   assert.throws(()=>p.computePlan(p.meta,[...p.activities,{...entry,type:''}],p.curve),/معلم/);

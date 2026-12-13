@@ -108,11 +108,15 @@
     const ranked = priority(a.all,due,true), top = ranked[0];
     const uncertain = a.all.filter(r => ['غير معروف','معلقة'].includes(r.status)).sort((a,b)=>a.day-b.day);
     let title, lead;
-    if (top) {
+    const open=a.all.filter(r=>r.status!=='مكتملة');
+    if(!uncertain.length && open.length && open.every(r=>r.milestone)){
+      title='بانتظار تأكيد المعالم الزمنية';
+      lead='لا توجد مهام تستغرق وقتًا إضافيًا. تحقّق من '+open.slice(0,3).map(r=>quote(named(r))).join('، ')+(open.length>3?' وبقية المعالم المفتوحة':'')+' قبل اعتماد الجاهزية.';
+    } else if (top) {
       title = (top.status === 'معلقة' ? 'الأولوية لحسم تعليق ' : 'الأولوية لمتابعة ') + quote(named(top));
-      const reason = top.days ? 'تجاوزت المهمة موعدها بمقدار ' + span(top.days) : 'يحل موعد المهمة في تاريخ القياس';
+      const reason = top.days ? 'مضى على الموعد ' + span(top.days) : 'يحل الموعد في تاريخ القياس';
       lead = reason + (top.count ? '، وترتبط بها أعمال لاحقة منها ' + quote(top.examples[0]) + '.' : '.');
-      lead += top.status === 'معلقة' ? ' حدّد موعد استئنافها مع المسؤول عنها.' : ' راجع المدة المتبقية مع المسؤول عنها قبل تقدير موعد الإكمال.';
+      lead += top.status === 'معلقة' ? ' حدّد موعد استئنافها مع المسؤول عنها.' : top.milestone?' تحقّق من إنجاز المعلم مع المسؤول عنه.':' راجع المدة المتبقية مع المسؤول عنها قبل تقدير موعد الإكمال.';
     } else if (uncertain.length) {
       title = 'يلزم التحقق من حالة ' + quote(named(uncertain[0]));
       lead = 'توجد مهام معلّقة أو غير معروفة الحالة. استكمل حالاتها قبل مقارنة المدد.';
@@ -129,7 +133,7 @@
       ['إنجاز المستحقات',percent, a.due ? a.dueDone + ' من ' + a.due : 'لا مستحقات'],
       ['متأخرة وغير مكتملة',format(a.late.length),'',a.late.length?'lp-late':''],
       ['مستحقة يوم القياس ولم تكتمل',format(a.today)]
-    ],'نسبة الإنجاز تحسب المهام المكتملة من إجمالي المستحقات حتى تاريخ القياس. جاهزية الخدمة تحتاج تحققًا مستقلًا.');
+    ],a.all.some(r=>r.milestone)?'تشمل النسبة المهام والمعالم المستحقة، ويُحسب كل بند مرة واحدة. يلزم تأكيد تحقق المعالم.':'نسبة الإنجاز تحسب المهام المكتملة من إجمالي المستحقات حتى تاريخ القياس. جاهزية الخدمة تحتاج تحققًا مستقلًا.');
     if (uncertain.length) {
       const warn = node('div','lp-notice');
       warn.append(node('b','','قبل مقارنة المدد'),text('معلّقة ' + a.suspended + ' · غير معروفة الحالة ' + a.unknown + '، منها ' + a.dueUnknown + ' مستحقة غير معروفة الحالة. يستبعد العدّ المهام مجهولة الحالة من التأخر المؤكد.'));
@@ -161,7 +165,8 @@
     } else {
       lead = 'لا توجد أنشطة متأخرة غير مكتملة. راجع المدد المتبقية للتأكد من ملاءمة الجدول للموعد المعتمد.';
     }
-    highlight(root,valueGap(r.output),lead,[
+    if(r.onlyMilestones)lead='اكتمل تنفيذ الأنشطة. تبقى المعالم المفتوحة بانتظار تأكيد المسؤولين عنها قبل إغلاق المشروع.';
+    highlight(root,r.onlyMilestones?'بانتظار تأكيد المعالم الزمنية':valueGap(r.output),lead,[
       ['القيمة المخططة', format(r.output.pv)+'%'],['القيمة المكتسبة',format(r.output.ev)+'%'],
       ['أنشطة متأخرة',format(r.late),r.knownDue?'من '+r.knownDue+' حلّ موعدها قبل القياس':'',r.late?'lp-late':'']
     ],'الموعد المعتمد ' + date(r.deadlineDay) + '. تقدير موعد الإكمال يعتمد على مدد الأنشطة المتبقية وتسلسلها.');
@@ -355,10 +360,11 @@
     refresh();
     return panel;
   }
+  const onlyOpenMilestones=data=>data.base===0 && data.rows?.some(r=>r.milestone && r.status!=='مكتملة' && r.earned!==100 && !r.done);
   function verdict(data) {
     const {base,target,best,project,options,timeOnly}=data;
     const saved=base-best.duration, remaining=gap(data,best.duration);
-    if(!base && data.rows?.some(r=>r.milestone && r.status!=='مكتملة' && r.earned!==100 && !r.done))return ['بانتظار تأكيد المعالم الزمنية','لا توجد أعمال تستغرق أيامًا إضافية. تأكّد من تحقق المعالم المفتوحة قبل اعتماد الإكمال.'];
+    if(onlyOpenMilestones(data))return ['بانتظار تأكيد المعالم الزمنية','لا توجد أعمال تستغرق أيامًا إضافية. تأكّد من تحقق المعالم المفتوحة قبل اعتماد الإكمال.'];
     if(timeOnly){
       const label=best.chosen.length?'السيناريو المدخل':'الجدول الحالي';
       return [remaining>0?label+' يتجاوز الموعد بمقدار '+span(remaining):label+' يحقق الموعد وفق المدد المدخلة',
@@ -545,6 +551,11 @@
       const selected = new Set(data.options.filter((_,i)=>data.fromHome[i]==='1').map(o=>o.id));
       const current = simulate(data,selected);
       root.append(node('p','lp-original no-print','اختيارك في المثال · '+days(current.duration)+'، '+timing(gap(data,current.duration))+'. المقارنة أدناه تعرض المقترح الأفضل.'));
+    }
+    if(onlyOpenMilestones(data)){
+      root.append(caption('الموعد المستهدف · '+date(data.calendar?.deadline??now+data.target)+' · يحدّد تاريخ الإكمال الفعلي بعد تأكيد المعالم.'));
+      renderMilestones(root,data);
+      return;
     }
     root.append(comparisonChart(data),calendarNote(data));
     renderMilestones(root,data);

@@ -116,7 +116,10 @@
       try{
         const c=read();
         output.classList.remove('is-error');
-        output.textContent='المتاح حتى الموعد · '+c.capacity+' '+(c.working?'يوم عمل':'يومًا تقويميًا')+
+        const available=c.capacity===1?(c.working?'يوم عمل واحد':'يوم تقويمي واحد'):
+          c.capacity===2?(c.working?'يوما عمل':'يومان تقويميان'):
+          c.capacity+' '+(c.capacity>=3&&c.capacity<=10?(c.working?'أيام عمل':'أيام تقويمية'):(c.working?'يوم عمل':'يومًا تقويميًا'));
+        output.textContent='المتاح حتى الموعد · '+available+
           (c.isOpen(c.deadline)?'':' · الموعد يصادف يوم توقف');
       }catch(e){output.textContent=e.message;output.classList.add('is-error')}
       const count=holidays.size;
