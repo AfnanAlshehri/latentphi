@@ -1,0 +1,32 @@
+/* V8.1 typography: local licensed fallback, high legibility */
+@font-face{font-family:"LP Mada";src:url("assets/fonts/Mada-variable.ttf?v=1") format("truetype");font-weight:200 900;font-style:normal;font-display:swap}
+:root{--lp-readable:"CoFo Sans Pro Arabic","CoFo Sans Pro Arabic VF","LP Mada",Tahoma,Arial,sans-serif;--ws-font:var(--lp-readable);--lp-font:var(--lp-readable)}
+html{font-size:16px}
+body,body.ws-shell,body.ws-home{font-family:var(--lp-readable)!important;font-size:17px;line-height:1.75;color:#222723}
+button,input,select,textarea,label,table,th,td,summary,small,.btn,.ws-nav a,.ws-topname,.ws-sidebar-foot,.studio-word,.studio-brand small{font-family:var(--lp-readable)!important}
+body h1,body h2,body h3,body h4{font-family:var(--lp-readable)!important;letter-spacing:0!important;color:#222723;font-weight:650}
+body.ws-home .ws-intro h1{font-size:clamp(32px,4.5vw,46px);line-height:1.4}
+body.ws-home .ws-intro p{font-size:18px;line-height:1.8;color:#4c5750}
+body.ws-home .ws-primary{font-size:17px;font-weight:650;min-height:48px}
+body.ws-home .ws-pill,body.ws-home .ws-about summary{font-size:14px;color:#4c5750}
+body.ws-home .ws-caption,body.ws-home footer{font-size:13px;color:#59655d}
+.ws-shell .ws-nav a{font-size:15px;font-weight:500}.ws-sidebar-foot b{font-size:14px}.ws-sidebar-foot small{font-size:12px;color:#59655d}
+.ws-shell .journey-hero h1{font-size:clamp(27px,3.4vw,36px)!important;line-height:1.45}
+.ws-shell .journey-hero p,.ws-shell .step-intro p{font-size:16px;color:#4c5750}
+.ws-shell .step-intro h2{font-size:25px;line-height:1.4}
+.ws-shell .journey-step{font-size:13px;line-height:1.5}.ws-shell .journey-step .step-no{font-size:13px}
+.ws-shell .quiet-more summary,.ws-shell .quiet-text,.ws-shell .quiet-select small{font-size:15px;color:#4c5750!important}
+.ws-shell .quiet-radio b{font-size:19px}.ws-shell .quiet-radio small{font-size:15px}
+.ws-shell .btn,.ws-shell button:not(.ws-iconbtn):not(.journey-step){font-size:15px;font-weight:550}
+.ws-shell input,.ws-shell select,.ws-shell textarea{font-size:16px!important;line-height:1.55;color:#202520}
+.ws-shell label,.ws-shell .field label{font-size:16px;color:#303a33}
+.ws-shell th,.ws-shell td{font-size:15px;line-height:1.55;padding:11px 10px;vertical-align:middle;color:#263029}
+.ws-shell th{font-weight:650;background:#f3f5f2;color:#27352e}
+.ws-shell .kpi small,.ws-shell .decision-metric small{font-size:14px;color:#4c5750}
+.ws-shell .kpi b,.ws-shell .decision-metric strong,.ws-example-grid strong{font-size:clamp(28px,3.4vw,38px);line-height:1.35;font-weight:650;letter-spacing:0}
+.ws-shell .kpi b,.ws-shell .decision-metric strong,.ws-example-grid strong,td,input[type=number],input[type=date],.ws-shell .journey-step .step-no{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+.ws-shell input[type=number],.ws-shell input[type=date]{direction:ltr;text-align:right}
+.ws-shell .decision-lead{font-size:18px;line-height:1.75;font-weight:650}.ws-shell .decision-line p,.ws-shell .note,.ws-shell .muted{font-size:15px;line-height:1.75;color:#4c5750}
+.ws-shell .decision-box h3{font-size:23px}.ws-example-grid small,.ws-check,.ws-demo-footer small{font-size:14px}.ws-check small{font-size:13px}
+body .studio-mark,body .ws-phi{font-family:Georgia,serif!important}
+@media(max-width:860px){body.ws-home .ws-intro h1{font-size:32px}body.ws-home .ws-intro p{font-size:16px}.ws-shell .journey-step{font-size:12px}.ws-shell .kpi b,.ws-shell .decision-metric strong{font-size:28px}.ws-shell th,.ws-shell td{font-size:14px}.ws-shell .step-intro h2{font-size:23px}}
