@@ -1,0 +1,176 @@
+/* V8.3 • Arabic results and decision reports */
+.lp-insight, .lp-fold, .lp-report, .lp-notice, .lp-actions-list {
+  --lp-em: #285e5a;
+  --lp-soft: #eff6f3;
+  --lp-hairline: #e2e8e4;
+  --lp-secondary: #526059;
+  --lp-risk: #a14231;
+  min-width: 0;
+  color: #222723;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+.lp-view .journey-hero { display:none }
+.lp-view .journey-layout { padding-top: 5px }
+.lp-view .journey-nav { margin-bottom: 12px }
+.lp-view .journey-page:not([hidden]) .step-intro { position: absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.lp-view .journey-step { min-height: 44px }
+.lp-view .journey-step[aria-current=step] { font-weight: 500 }
+.lp-view .journey-page .section { margin:0 }
+.lp-view .journey-page > section.panel { min-width:0; padding:8px 0 12px }
+.lp-context { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-block:0 14px; line-height:1.6; font-size:.93rem }
+.lp-kicker { color:var(--lp-em); font-weight:500; max-width:100%; word-break:break-word }
+.lp-example { color:var(--lp-em); border:1px solid #d3e5dd; border-radius:8px; padding:1px 8px; background:#f5faf7; font-size:.8rem }
+.lp-dateline { margin-inline-start:auto; color:var(--lp-secondary); font-size:.875rem }
+.lp-insight .lp-headline { color:#1c2925; font-size:clamp(1.5rem,2.65vw,2.12rem); line-height:1.44; margin:0 0 6px; text-wrap:balance; max-width:100% }
+.lp-insight .lp-copy, .lp-copy { font-size:1.02rem; color:#37463e; line-height:1.78; margin:4px 0 12px }
+.lp-caption, .lp-insight .lp-caption { color:var(--lp-secondary,#526059); line-height:1.72; margin:8px 0 12px; font-size:.91rem }
+.lp-chart { margin:20px 0 14px; padding:18px 22px; border-radius:16px; background:#f6f9f7; border:1px solid #e2ebe5; break-inside:avoid }
+.lp-chart-cap { display:flex; align-items:center; justify-content:space-between; gap:4px 18px; flex-wrap:wrap; margin:0 0 16px }
+.lp-chart b,.lp-action b,.lp-rank-row b,.lp-notice b,.lp-trial b { font-weight:500 }
+.lp-target { display:inline-flex; align-items:center; gap:8px; font-size:.92rem; color:#44574d }
+.lp-target::before { content:""; height:16px; border-right:1.7px dashed #485e55 }
+.lp-bar-row { display:grid; grid-template-columns: minmax(115px,1fr) minmax(12px,3.65fr) minmax(160px,1.35fr); gap:22px; align-items:center }
+.lp-bar-row+.lp-bar-row { margin-top:14px }
+.lp-bar-label,.lp-eta { display:flex; flex-direction:column; gap:3px; font-size:.92rem; line-height:1.4; color:var(--lp-secondary) }
+.lp-bar-label b { font-size:1.3rem; font-weight:600; color:#23332b }
+.lp-eta { text-align:end }
+.lp-eta b { color:#26382f; font-size:1rem }
+.lp-track { width:100%; display:flex; position:relative; height:12px; align-items:center; background:#e5ebe7; border-radius:8px; direction:rtl }
+.lp-bar,.lp-excess { display:block; height:100%; flex:none }
+.lp-bar { border-radius:0 8px 8px 0; background:#407776 }
+.lp-bar-row:nth-child(2) .lp-bar { background:#96afa3 }
+.lp-excess { background:repeating-linear-gradient(-45deg,#bc6855 0 4px,#d78b78 4px 6px); border-radius:8px 0 0 8px }
+.lp-marker { position:absolute; height:31px; border-right:1.5px dashed #304f40 }
+.lp-good { color:var(--lp-em) }
+.lp-late { color:var(--lp-risk) }
+.lp-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:18px 0 14px; padding-block:14px; border-block:1px solid var(--lp-hairline); break-inside:avoid }
+.lp-fact { padding-inline:18px }
+.lp-fact:first-child { padding-inline-start:0 }
+.lp-fact:last-child { padding-inline-end:0 }
+.lp-fact+.lp-fact { border-inline-start:1px solid var(--lp-hairline) }
+.lp-fact dt { font-size:.93rem; line-height:1.5; color:var(--lp-secondary) }
+.lp-fact dd { margin:5px 0 0; font-weight:600; font-size:clamp(1.4rem,2.3vw,1.9rem); line-height:1.35; display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; direction:rtl }
+.lp-fact .lp-unit { font-size:.88rem; font-weight:400; color:var(--lp-secondary) }
+.lp-caption+.lp-fold, .lp-actions-list+.lp-fold { margin-top:14px }
+.lp-actions-list { margin:20px 0 14px }
+.lp-actions-list .lp-title,.lp-insight .lp-title, .lp-report .lp-title { font-size:1.18rem; margin:0 0 8px; color:#22302a }
+.lp-action, .lp-rank-row { display:flex; align-items:center; justify-content:space-between; gap:10px 20px; padding:12px 0; border-top:1px solid var(--lp-hairline); font-size:1rem; break-inside:avoid }
+.lp-action-name { display:flex; align-items:baseline; gap:6px; flex:1 1 26%; min-width:0 }
+.lp-id { font-size:.8rem; color:var(--lp-secondary); font-weight:400; max-width:100%; flex:none }
+.lp-reduce { min-width:128px; text-align:start }
+.lp-expense { min-width:178px; font-size:.93rem; color:#415449 }
+.lp-omit { flex:0 1 225px; text-align:end; font-size:.91rem }
+.lp-rank-row .lp-caption { margin:2px 0 }
+.lp-rank-row>span { flex:none; font-size:.94rem }
+.lp-notice { border-radius:12px; padding:14px 18px; margin:14px 0; background:#fcf7f0; color:#774321 }
+.lp-notice .lp-fold { border:0 }
+.lp-names { padding:0 18px 0 0; margin:6px 0; max-height:260px; overflow:auto }
+.ws-shell .lp-fold { margin:0; background:transparent; border:none; border-top:1px solid var(--lp-hairline); border-radius:0; padding:0; font-size:1rem }
+.ws-shell .lp-fold > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 0; font-size:1rem; font-weight:500; line-height:1.5; color:#2d493f; cursor:pointer }
+.lp-fold > summary::-webkit-details-marker { display:none }
+.lp-fold > summary::after { content:''; width:8px; height:8px; flex:none; border:solid #597167; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 5px 4px }
+.lp-fold[open] > summary::after { transform:rotate(225deg); margin:4px 5px 0 }
+.lp-fold > summary:hover { color:#16736a }
+.lp-fold[open] { padding-bottom:10px }
+.lp-fold .lp-headline { font-size:1.32rem }
+.lp-fold .lp-fold { padding-inline:12px }
+.lp-fold .lp-context { margin:4px 0 10px }
+.lp-fold .kpis { margin:8px 0 }
+.lp-fold .scroll { margin-bottom:12px; max-width:100%; overflow:auto }
+.lp-fold .lp-caption { font-size:.91rem }
+.ws-shell .lp-trial { margin-top:12px }
+.ws-shell .lp-trial[open] { padding:0 16px 15px; border:1px solid #d8e6de; border-radius:14px; background:#fff }
+.lp-trial .lp-caption { margin-top:0 }
+.lp-pick { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; min-height:42px; padding:9px 0; border-top:1px solid #edf1ee; cursor:pointer }
+.lp-pick input { width:18px; height:18px; margin:0; flex:none }
+.lp-pick-detail { margin-inline-start:auto; font-size:.9rem; color:var(--lp-secondary) }
+.lp-trial-feedback { padding:13px 15px; background:var(--lp-soft); border-radius:10px; margin:9px 0; color:var(--lp-em) }
+.lp-trial-feedback.is-late { color:var(--lp-risk); background:#fcf2ef }
+.lp-trial-feedback .lp-copy { margin:0 }
+.lp-trial .lp-reset { border:1px solid #d8e1da; border-radius:18px; font-size:.94rem; padding:6px 14px }
+.lp-reset:disabled { opacity:.55; cursor:default }
+.ws-shell .lp-report { margin:0; padding:0; border:0; display:block }
+.ws-shell .lp-report .lp-insight { margin:0 0 18px }
+.ws-shell .lp-report .lp-fold .lp-insight { margin-block:10px }
+.lp-report .lp-advice, .lp-advice { display:block; margin:12px 0; color:var(--lp-secondary,#526059); font-size:.94rem }
+.lp-view .journey-actions { margin-top:8px }
+.lp-view .journey-actions button { min-height:42px }
+.lp-view .journey-actions button:not(.primary) { border:none; background:transparent }
+.lp-view .journey-actions button:not(.primary):hover { background:#f2f5f3 }
+.lp-view #projectPrediction .kpi b { font-size:1.9rem }
+.lp-view #projectPrediction .kpi { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:8px 0; padding:12px 16px }
+.lp-view #projectPrediction .kpi svg { margin:0 }
+.lp-view #projectPrediction .kpi b { margin-inline-start:auto }
+#serviceRecommendation, #projectRecommendation { margin-block:24px 10px; scroll-margin-top:80px }
+.lp-view .lp-fold table { max-width:100%; font-size:.93rem }
+.lp-manual { margin:6px 0 20px; border-bottom:1px solid var(--lp-hairline) }
+.lp-manual .lp-copy { font-size:1rem }
+#financial-model #output { scroll-margin-top:80px }
+@media (max-width:1000px) {
+  .lp-action { display:grid; grid-template-columns:1fr auto; gap:4px 14px }
+  .lp-omit { grid-column:1/-1; text-align:start }
+  .lp-expense { grid-column:1/-1; min-width:0 }
+  .lp-reduce { min-width:0 }
+}
+@media (max-width:660px) {
+  .lp-view .journey-nav { margin-bottom:6px; padding:0 0 6px }
+  .lp-view .journey-step { padding:4px; min-width:86px }
+  .lp-view .journey-layout { padding-top:0 }
+  .lp-context { gap:4px 10px; margin-bottom:10px }
+  .lp-dateline { margin-inline-start:0; flex-basis:100%; font-size:.84rem }
+  .lp-insight .lp-headline { font-size:1.48rem }
+  .lp-insight .lp-copy { line-height:1.64; font-size:1rem }
+  .lp-chart { padding:13px 14px 16px; margin:14px 0 }
+  .lp-chart-cap { margin-bottom:12px; line-height:1.6 }
+  .lp-bar-row { grid-template-columns:1fr auto; gap:12px 8px }
+  .lp-bar-row+.lp-bar-row { margin-top:22px }
+  .lp-eta { grid-column:2; grid-row:1; font-size:.85rem }
+  .lp-eta b { font-size:.94rem }
+  .lp-bar-label { font-size:.9rem }
+  .lp-bar-label b { font-size:1.06rem }
+  .lp-track { height:9px; grid-row:2; grid-column:1/-1 }
+  .lp-marker { height:20px }
+  .lp-fact { padding-inline:9px }
+  .lp-fact dt { font-size:.88rem }
+  .lp-fact dd { font-size:1.34rem }
+  .lp-fact .lp-unit { font-size:.82rem; flex-basis:100% }
+  .lp-facts { margin:12px 0; padding-block:12px }
+  .lp-action-name { flex-wrap:wrap }
+  .lp-action { padding:10px 0; gap:3px 6px }
+  .lp-action .lp-reduce { font-size:.91rem }
+  .lp-rank-row { flex-direction:column; align-items:flex-start; gap:3px }
+  .lp-pick-detail { flex-basis:100%; padding-inline-start:28px }
+  .lp-pick>span:not(.lp-pick-detail) { flex:1 }
+  .lp-view .lp-fold .kpis { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .lp-view .lp-fold .kpi { padding:10px }
+  .lp-view .lp-fold .kpi b { font-size:1.35rem }
+  .ws-shell .lp-trial[open] { padding-inline:10px }
+  .lp-view .journey-actions button { padding-inline:12px }
+}
+@media print {
+  .ws-shell .ws-topbar, .ws-shell header.ws-topbar, .ws-shell .ws-sidebar, .ws-shell .journey-actions, .lp-trial, .no-print, .ws-shell .journey-nav, .ws-shell .journey-hero, .lp-fold:not([open]),.lp-fold>summary::after { display:none!important }
+  body.ws-shell main { margin:0!important; padding:0!important; width:100%!important }
+  body.ws-shell #result:not([hidden]), body.ws-shell #output:not([hidden]), body.ws-shell .lp-print-data[open], body.ws-shell #service-analysis .panel:not([hidden]),body.ws-shell #financial-model[open],body.ws-shell .lp-fold[open] .section { display:block!important }
+  body.ws-shell .lp-headline { font-size:19pt }
+  body.ws-shell .lp-insight .lp-copy { font-size:11pt }
+  body.ws-shell .lp-caption,body.ws-shell .lp-dateline { font-size:10pt }
+  .lp-fold > summary { break-after:avoid; font-size:12pt }
+  .lp-chart,.lp-track,.lp-chart i { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .lp-fold .scroll,.lp-names { overflow:visible!important; max-height:none!important }
+  .lp-fold table { table-layout:auto; min-width:0!important; width:100% }
+  .lp-fold tr { break-inside:avoid }
+  .ws-shell .lp-fold th,.ws-shell .lp-fold td { font-size:9pt; padding:5px; overflow-wrap:anywhere; position:static }
+}
+.lp-view .journey-page { scroll-margin-top: 230px }
+.lp-view .journey-nav .step-list { scroll-padding-inline: 10px }
+.lp-view .lp-action .lp-id { max-width:40%; overflow-wrap:anywhere }
+@media (max-width: 660px) {
+  .lp-bar-label b { font-size: 1.14rem }
+  .lp-fact dt { min-height: 2.8rem; display:flex; align-items:center }
+  .lp-fact .lp-unit { font-size: .875rem }
+}
+.lp-original { margin:10px 0 14px; padding-inline-start:12px; border-inline-start:3px solid #aac5b7; font-size:1rem; color:#36483e }
+.lp-view .journey-nav .step-list { scrollbar-width:thin; scrollbar-color:#d7e2dd transparent }
+.lp-view .journey-nav .step-list::-webkit-scrollbar { height:4px }
+.lp-view .journey-nav .step-list::-webkit-scrollbar-thumb { background:#d7e2dd; border-radius:8px }
