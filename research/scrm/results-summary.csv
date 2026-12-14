@@ -1,0 +1,15 @@
+experiment,scope,method,metric,value
+xor,depth2_rank8,causal,mean_single_intervention_agreement,0.772375
+xor,depth2_rank8,pca,mean_single_intervention_agreement,0.508350
+active_probe,axis,active_null,median_coefficient_rmse,0.058769
+active_probe,rotated,active_null,median_coefficient_rmse,0.058988
+context_drift,shared4,projectors,exact_union_dimension,4
+context_drift,shared0,projectors,exact_union_dimension,32
+trained_mlp,five_seeds,original,mean_r2,0.99822005
+trained_mlp,layer1_rank3_donor,SCRM,mean_relative_squared_error,0.022135
+trained_mlp,layer1_rank3_donor,Active,mean_relative_squared_error,0.037392
+trained_mlp,layer1_rank3_donor,PCA,mean_relative_squared_error,0.671795
+trained_mlp,layer1_rank3_isotropic,SCRM,mean_relative_squared_error,0.029644
+trained_mlp,layer1_rank3_isotropic,Active,mean_relative_squared_error,0.017813
+trained_mlp,layer1_rank3_isotropic,SCRM-mixed,mean_relative_squared_error,0.019684
+trained_mlp,layer1_rank3_donor,SCRM-mixed,mean_relative_squared_error,0.023541
